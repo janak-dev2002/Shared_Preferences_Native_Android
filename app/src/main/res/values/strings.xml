@@ -1,0 +1,61 @@
+<resources>
+    <string name="app_name">Shared Preferences</string>
+
+    <!-- Main Activity Strings -->
+    <string name="demo_title">SharedPreferences Demo</string>
+    <string name="user_profile_title">User Profile</string>
+    <string name="app_settings_title">App Settings</string>
+    <string name="app_usage_title">App Usage Counter</string>
+    <string name="shared_prefs_actions_title">SharedPreferences Actions</string>
+
+    <!-- Form Labels and Hints -->
+    <string name="username_hint">Username</string>
+    <string name="email_hint">Email</string>
+    <string name="save_profile">Save Profile</string>
+    <string name="load_profile">Load Profile</string>
+
+    <!-- Settings Labels -->
+    <string name="enable_notifications">Enable Notifications</string>
+    <string name="dark_mode">Dark Mode</string>
+    <string name="remember_login">Remember Login</string>
+
+    <!-- Counter Display -->
+    <string name="launch_count_format">App launched: %d times</string>
+    <string name="last_launched_format">Last launched: %s</string>
+    <string name="last_launched_never">Last launched: Never</string>
+    <string name="launch_count_zero">App launched: 0 times</string>
+
+    <!-- Button Labels -->
+    <string name="reset_counter">Reset Counter</string>
+    <string name="clear_all_data">Clear All Data</string>
+    <string name="show_all_data">Show All Data</string>
+
+    <!-- Toast Messages -->
+    <string name="profile_saved">Profile saved successfully!</string>
+    <string name="profile_loaded_format">Profile loaded: %s</string>
+    <string name="notifications_enabled">Notifications enabled</string>
+    <string name="notifications_disabled">Notifications disabled</string>
+    <string name="dark_mode_enabled">Dark mode enabled</string>
+    <string name="dark_mode_disabled">Dark mode disabled</string>
+    <string name="remember_login_enabled">Remember login enabled</string>
+    <string name="remember_login_disabled">Remember login disabled</string>
+    <string name="counter_reset">Counter reset successfully!</string>
+    <string name="all_data_cleared">All data cleared!</string>
+    <string name="enter_username_email">Please enter both username and email</string>
+
+    <!-- Dialog Messages -->
+    <string name="reset_counter_title">Reset Counter</string>
+    <string name="reset_counter_message">Are you sure you want to reset the launch counter?</string>
+    <string name="clear_all_title">Clear All Data</string>
+    <string name="clear_all_message">This will delete all saved preferences. Are you sure?</string>
+    <string name="all_stored_data_title">All Stored Data</string>
+    <string name="no_data_stored">No data stored yet!</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="ok">OK</string>
+
+    <!-- Data Display Labels -->
+    <string name="user_preferences_header">USER PREFERENCES:</string>
+    <string name="settings_preferences_header">SETTINGS PREFERENCES:</string>
+    <string name="counter_preferences_header">COUNTER PREFERENCES:</string>
+</resources>
