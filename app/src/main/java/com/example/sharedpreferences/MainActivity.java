@@ -2,6 +2,7 @@ package com.example.sharedpreferences;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.preference.PreferenceManager;
 import android.text.TextUtils;
 import android.widget.Button;
 import android.widget.Switch;
@@ -23,7 +24,7 @@ public class MainActivity extends AppCompatActivity {
 
     // SharedPreferences file names - different files for different types of data
     private static final String USER_PREFS = "com.example.sharedpreferences.user_preferences";
-    private static final String SETTINGS_PREFS = "com.example.sharedpreferences.settings_preferences";
+    // Note: For app settings, we now use getDefaultSharedPreferences() as per Android documentation
     private static final String COUNTER_PREFS = "com.example.sharedpreferences.counter_preferences";
 
     // Keys for SharedPreferences
@@ -43,7 +44,7 @@ public class MainActivity extends AppCompatActivity {
 
     // SharedPreferences instances
     private SharedPreferences userPrefs;
-    private SharedPreferences settingsPrefs;
+    private SharedPreferences settingsPrefs; // This will now use default shared preferences
     private SharedPreferences counterPrefs;
 
     @Override
@@ -70,7 +71,7 @@ public class MainActivity extends AppCompatActivity {
      */
     private void initializeSharedPreferences() {
         userPrefs = getSharedPreferences(USER_PREFS, MODE_PRIVATE);
-        settingsPrefs = getSharedPreferences(SETTINGS_PREFS, MODE_PRIVATE);
+        settingsPrefs = PreferenceManager.getDefaultSharedPreferences(this); // Using default shared preferences
         counterPrefs = getSharedPreferences(COUNTER_PREFS, MODE_PRIVATE);
     }
 

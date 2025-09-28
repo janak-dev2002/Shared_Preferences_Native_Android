@@ -2,7 +2,7 @@
 
 ## Overview
 
-This Android application demonstrates comprehensive usage of SharedPreferences for storing and managing persistent data in Android. It's designed as an educational tool to help developers learn about SharedPreferences through practical examples.
+This Android application demonstrates comprehensive usage of SharedPreferences for storing and managing persistent data in Android. It's designed as an educational tool to help developers learn about SharedPreferences through practical examples, following Android's official documentation and best practices.
 
 ## Features Demonstrated
 
@@ -10,27 +10,33 @@ This Android application demonstrates comprehensive usage of SharedPreferences f
 - Save and load user information (username, email)
 - Form validation and error handling
 - String data storage with proper null checking
+- Uses custom named SharedPreferences file
 
-### 2. **App Settings**
+### 2. **App Settings (Following Android Best Practices)**
 - Toggle switches for notifications, dark mode, and login preferences
+- **Uses `getDefaultSharedPreferences()`** as recommended by Android documentation
 - Immediate persistence of boolean values
 - Real-time feedback through toast messages
+- Compatible with Android's preference framework
 
 ### 3. **Usage Analytics**
 - Launch counter that increments each time the app starts
 - Last launch timestamp tracking
 - Integer and Long data type demonstration
+- Uses custom named SharedPreferences file
 
 ### 4. **Data Management**
-- View all stored SharedPreferences data
+- View all stored SharedPreferences data from multiple files
 - Clear specific data (reset counter)
 - Clear all application data
-- Multiple SharedPreferences files organization
+- **Demonstrates three different SharedPreferences approaches**
 
 ## Key Learning Points
 
 ### SharedPreferences Concepts Covered:
 - **Multiple preference files** for data organization
+- **Default SharedPreferences** for app settings (Android best practice)
+- **Custom named files** for specific data types
 - **All supported data types**: String, int, long, boolean, float, Set<String>
 - **Editor operations**: apply() vs commit()
 - **Default values** for safe data retrieval
@@ -40,11 +46,41 @@ This Android application demonstrates comprehensive usage of SharedPreferences f
 - **Key management** with constants
 
 ### Best Practices Demonstrated:
+- Using `PreferenceManager.getDefaultSharedPreferences()` for app settings
 - Using string resources for internationalization
 - Proper null checks for EditText content
 - Organizing preferences by functionality
 - Providing user feedback for all operations
 - Safe UI updates after data operations
+
+## SharedPreferences Architecture
+
+The app demonstrates three different approaches to SharedPreferences usage:
+
+### 1. **Default SharedPreferences (App Settings)**
+```java
+// Recommended by Android for app-wide settings
+SharedPreferences settingsPrefs = PreferenceManager.getDefaultSharedPreferences(this);
+```
+- **Used for**: Notifications, Dark Mode, Remember Login settings
+- **Benefits**: Framework integration, PreferenceFragment compatibility
+- **File location**: Uses Android's default preference file
+
+### 2. **Custom Named Files (User Data)**
+```java
+// For specific data types that need isolation
+SharedPreferences userPrefs = getSharedPreferences("com.example.sharedpreferences.user_preferences", MODE_PRIVATE);
+```
+- **Used for**: Username, Email (user profile data)
+- **Benefits**: Data isolation, custom organization
+
+### 3. **Custom Named Files (Analytics)**
+```java
+// For analytics or temporary data
+SharedPreferences counterPrefs = getSharedPreferences("com.example.sharedpreferences.counter_preferences", MODE_PRIVATE);
+```
+- **Used for**: Launch count, Last launch timestamp
+- **Benefits**: Separate analytics data, easy to clear independently
 
 ## Project Structure
 
@@ -68,22 +104,24 @@ app/
 
 ### 1. **User Profile Section**
 - Enter a username and email address
-- Click "Save Profile" to store the data
+- Click "Save Profile" to store in custom SharedPreferences file
 - Click "Load Profile" to retrieve stored data
 - Try restarting the app to see persistence
 
-### 2. **Settings Section**
-- Toggle any of the three switches
+### 2. **Settings Section (Default SharedPreferences)**
+- Toggle any of the three switches (Notifications, Dark Mode, Remember Login)
 - Notice immediate toast feedback
+- **These settings use Android's default SharedPreferences**
 - Restart the app to verify settings are saved
+- Compatible with Android's preference framework
 
 ### 3. **Usage Counter Section**
 - Observe the launch count increment on each app start
 - View the formatted timestamp of last launch
-- Use "Reset Counter" to clear the data
+- Use "Reset Counter" to clear only counter data
 
 ### 4. **Data Management Section**
-- Click "Show All Data" to see everything stored
+- Click "Show All Data" to see data from all three SharedPreferences files
 - Use "Clear All Data" to reset the entire app state
 
 ## Building and Running
@@ -116,20 +154,36 @@ app/
 
 ## Code Examples
 
-### Basic SharedPreferences Usage
+### Default SharedPreferences (Recommended for Settings)
 ```java
-// Get SharedPreferences instance
-SharedPreferences prefs = getSharedPreferences("my_prefs", MODE_PRIVATE);
+// Get default SharedPreferences (recommended for app settings)
+SharedPreferences settingsPrefs = PreferenceManager.getDefaultSharedPreferences(this);
 
-// Save data
-SharedPreferences.Editor editor = prefs.edit();
-editor.putString("username", "john_doe");
-editor.putBoolean("notifications", true);
-editor.apply(); // or commit()
+// Save settings
+settingsPrefs.edit()
+    .putBoolean("notifications_enabled", true)
+    .putBoolean("dark_mode_enabled", false)
+    .apply();
 
-// Read data
-String username = prefs.getString("username", "default_user");
-boolean notifications = prefs.getBoolean("notifications", true);
+// Read settings
+boolean notifications = settingsPrefs.getBoolean("notifications_enabled", true);
+boolean darkMode = settingsPrefs.getBoolean("dark_mode_enabled", false);
+```
+
+### Custom Named SharedPreferences (For Specific Data)
+```java
+// Get custom SharedPreferences for user data
+SharedPreferences userPrefs = getSharedPreferences("user_preferences", MODE_PRIVATE);
+
+// Save user data
+userPrefs.edit()
+    .putString("username", "john_doe")
+    .putString("email", "john@example.com")
+    .apply();
+
+// Read user data
+String username = userPrefs.getString("username", "");
+String email = userPrefs.getString("email", "");
 ```
 
 ### Using the Helper Class
@@ -157,18 +211,35 @@ helper.edit()
 ### Manual Testing Checklist
 - [ ] Save user profile and verify persistence after app restart
 - [ ] Toggle settings switches and check immediate feedback
+- [ ] Verify settings use default SharedPreferences (check with "Show All Data")
 - [ ] Verify launch counter increments correctly
-- [ ] Test "Show All Data" displays current state
+- [ ] Test "Show All Data" displays data from all three preference files
 - [ ] Confirm "Clear All Data" resets everything
 - [ ] Test "Reset Counter" affects only counter data
 - [ ] Verify proper error handling with empty form fields
 
 ### What to Observe
 1. **Data Persistence**: All data survives app restarts
-2. **Multiple Files**: Different types of data are stored separately
-3. **Real-time Updates**: Settings changes are immediately saved
-4. **User Feedback**: All operations provide clear feedback
-5. **Error Handling**: Invalid inputs are handled gracefully
+2. **Multiple Files**: Three different SharedPreferences files are used appropriately
+3. **Default vs Custom**: Settings use default preferences, other data uses custom files
+4. **Real-time Updates**: Settings changes are immediately saved
+5. **User Feedback**: All operations provide clear feedback
+6. **Error Handling**: Invalid inputs are handled gracefully
+
+## Android Documentation Compliance
+
+This project follows Android's official SharedPreferences recommendations:
+
+### ✅ **What We Do Right**
+- **App Settings**: Use `getDefaultSharedPreferences()` for app-wide settings
+- **Data Organization**: Separate different types of data into appropriate files
+- **Framework Integration**: Settings are compatible with PreferenceFragment
+- **Performance**: Use `apply()` for asynchronous operations
+- **Safety**: Always provide default values when reading preferences
+
+### 📖 **Official Documentation References**
+- [Android SharedPreferences Guide](https://developer.android.com/guide/topics/data/data-storage#pref)
+- [PreferenceManager.getDefaultSharedPreferences()](https://developer.android.com/reference/android/preference/PreferenceManager#getDefaultSharedPreferences(android.content.Context))
 
 ## Learning Resources
 
@@ -185,23 +256,22 @@ helper.edit()
 
 ## Common Use Cases Covered
 
-### User Preferences
+### App Settings (Default SharedPreferences)
 - Theme selection (dark/light mode)
-- Notification settings
-- Language preferences
-- Font size settings
+- Notification preferences
+- User interface settings
+- Accessibility options
 
-### App State Management
-- Login status tracking
-- First-run detection
-- Usage analytics
-- Feature flags
+### User Data (Custom SharedPreferences)
+- Profile information
+- Login credentials
+- User preferences specific to content
 
-### Data Storage Patterns
-- User profile information
-- Configuration settings
-- Cache management
-- Session data
+### Analytics & Tracking (Custom SharedPreferences)
+- Usage statistics
+- Feature usage tracking
+- App performance metrics
+- User behavior data
 
 ## Performance Considerations
 
@@ -209,29 +279,31 @@ helper.edit()
 - **apply() vs commit()**: Using appropriate methods for performance
 - **Batch operations**: Grouping multiple edits together
 - **Default values**: Preventing null pointer exceptions
-- **Data organization**: Using multiple preference files
+- **Data organization**: Using appropriate SharedPreferences files
 - **Memory efficiency**: Not storing large amounts of data
 
 ## Troubleshooting
 
 ### Common Issues
 1. **Data not persisting**: Ensure you call apply() or commit()
-2. **NullPointerException**: Always provide default values
-3. **UI not updating**: Reload data after clearing preferences
-4. **Build errors**: Check Android SDK and Gradle versions
+2. **Settings not compatible with PreferenceFragment**: Make sure you use `getDefaultSharedPreferences()`
+3. **NullPointerException**: Always provide default values
+4. **UI not updating**: Reload data after clearing preferences
+5. **Build errors**: Check Android SDK and Gradle versions
 
 ### Debug Tips
-- Use "Show All Data" feature to inspect stored values
+- Use "Show All Data" feature to inspect stored values from all files
 - Check device logs for SharedPreferences file locations
 - Verify key names match between save and load operations
+- Test with PreferenceFragment to ensure default preferences work correctly
 
 ## Next Steps
 
 After understanding this demo:
 1. Implement SharedPreferences in your own projects
-2. Create custom preference classes for specific needs
-3. Learn about PreferenceFragment for settings screens
-4. Explore data migration strategies for app updates
+2. **Use `getDefaultSharedPreferences()` for app settings**
+3. Create PreferenceFragment for proper settings screens
+4. Learn about data migration strategies for app updates
 5. Consider Room Database for complex data storage needs
 
 ## Contributing
@@ -242,6 +314,7 @@ This is an educational project. Feel free to:
 - Enhance the UI/UX
 - Add unit tests
 - Translate string resources
+- Add PreferenceFragment examples
 
 ## License
 
